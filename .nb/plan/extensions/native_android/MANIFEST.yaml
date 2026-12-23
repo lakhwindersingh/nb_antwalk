@@ -71,6 +71,29 @@ dependencies:
   - pos_core
   - pos_server
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  successors: []
+  emits:
+    capabilities:
+    - autonomous_extensions_derivation_execution_engine
+    - cryptographic_state_ledger_verification
+    - native_android_apps_with_google_assistant_gemini_nano_integration_architecture
+    - zero_drift_invariant_gatekeeper_compliance
+    specs:
+    - .nb/context/contracts/extension_native_android_contract.yaml
+    - .nb/context/contracts/extension_native_android_telemetry_schema.json
+    - .nb/context/rules/extension_native_android_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 deliverables:
 - workplace/modules/kiro_android/
 - workplace/modules/kiro_wearos/
@@ -102,33 +125,24 @@ file_versions:
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: 5f93fff5723aea0e4ff7412a0a23588d81d9d5ead281d077edb46a9b107243d7
-    line_count: 68
+    last_modified: '2026-12-23'
+    content_hash: 4a7d420a839007cd5a9752940d71cff6cf2198089ba8bba5e22fe5adcbb68358
+    line_count: 98
     primary_purpose: Concise specification
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: a381e442d5d601a9c78397a0d80f15a5a013f9344b38af3d2b672cdaaf212270
-    line_count: 108
+    last_modified: '2026-12-23'
+    content_hash: a2cfc95ee530d3b5776c5a4483be7176eb14ae5a9e6b79e68b8c011f5e37a112
+    line_count: 138
     primary_purpose: Detailed specification
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     content_hash: 3df43d5554d45d20f871ca5515111705158b5814d0528c8cf1950361a710da11
     line_count: 196
     primary_purpose: Readme specification
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_native_android_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_native_android
   pre_execution: percipience check --ast-prune --schema-lint

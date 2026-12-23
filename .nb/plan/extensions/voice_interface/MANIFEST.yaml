@@ -11,28 +11,53 @@ dependencies:
   - pos_thoughts
   - pos_activities
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  successors: []
+  emits:
+    capabilities:
+    - e_voice_01
+    - e_voice_02
+    - e_voice_03
+    - e_voice_04
+    - e_voice_05
+    - e_voice_06
+    specs:
+    - .nb/context/contracts/extension_voice_interface_contract.yaml
+    - .nb/context/contracts/extension_voice_interface_telemetry_schema.json
+    - .nb/context/rules/extension_voice_interface_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Quick overview and use cases
     content_hash: baf7df2c922d365c3df885b40abf2cbb71d17aa312bec6f122ad309a45ed772a
     line_count: 232
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Layerable extension specification
-    content_hash: 1edbfa0ae4902baf4eeab9499771eb7b29de5f9b0ed9a0c2f3a4574528755cd8
-    line_count: 39
+    content_hash: 345d391634f4ca6d7cdca3c3695cfb823315cf11b1fd672b3a404cee62cf20af
+    line_count: 69
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Implementation blueprint with audio pipeline
-    content_hash: 8c608e267deb6b8dd1006c036213dd4c7dd398634dfdeb789a82f4a5470c9f45
-    line_count: 372
+    content_hash: ee7a885f1d682627349194ef06a4d69e70a03dec98b583ff617f4800e3396025
+    line_count: 402
 key_capabilities:
 - E-VOICE-01: Local Speech-to-Text (Whisper)
 - E-VOICE-02: Wake Word Detection ("Hey Kiro")
@@ -78,15 +103,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_voice_interface_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_voice_interface
   pre_execution: percipience check --ast-prune --schema-lint

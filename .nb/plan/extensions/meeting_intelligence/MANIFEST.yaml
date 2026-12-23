@@ -9,28 +9,55 @@ dependencies:
   requires:
   - domain_personal_os
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  successors: []
+  emits:
+    capabilities:
+    - e_meet_01
+    - e_meet_02
+    - e_meet_03
+    - e_meet_04
+    - e_meet_05
+    - e_meet_06
+    - e_meet_07
+    - e_meet_08
+    specs:
+    - .nb/context/contracts/extension_meeting_intelligence_contract.yaml
+    - .nb/context/contracts/extension_meeting_intelligence_telemetry_schema.json
+    - .nb/context/rules/extension_meeting_intelligence_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Overview, user scenarios, and CLI commands
     content_hash: cb53254d958bd6e630ad0364dcdca26d37e3bcf3b0403f25e358fbff567a8cb1
     line_count: 555
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Layerable specification, wire contracts, and diarization audio
       pipeline
-    content_hash: 6aa1e4d4d6397fbc8c56c3c78cf083ec997efe2ee22c5e34f41262ad1de037c9
-    line_count: 100
+    content_hash: c208f7f6a94662f7c9d7b15d972300ff36ea5c00c77cc391fb052a91b551e0e0
+    line_count: 130
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: e00bb630c26b91389fceb6c19760d481f4cba4f577477b625c7c45052835e2f5
-    line_count: 131
+    last_modified: '2026-12-23'
+    content_hash: 4c9ae81432650b8ff89fd10750a499333d64c59ee0f4d4a8d123e614fd13b628
+    line_count: 161
     primary_purpose: Detailed specification
 key_capabilities:
 - E-MEET-01: Calendar Auto-Join Bot (Zoom / Google Meet / Microsoft Teams)
@@ -68,15 +95,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_meeting_intelligence_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_meeting_intelligence
   pre_execution: percipience check --ast-prune --schema-lint

@@ -9,26 +9,49 @@ dependencies:
   requires:
   - master/parent-master-plan/concise.md
   enables: []
+plan_dag:
+  layer: 0
+  predecessors: []
+  successors: []
+  emits:
+    capabilities:
+    - basic_autonomous_ci_cd_self_repair_loop
+    - embedded_free_tier_plugin_assets_startup_notification
+    - sha_256_merkle_ledger_state_chaining
+    - single_canonical_gatekeeper_binary
+    - tree_sitter_ast_token_reduction
+    specs:
+    - .nb/context/contracts/community_telemetry_schema.json
+    - .nb/context/contracts/free_tier_capability_contract.yaml
+    - .nb/context/rules/community_tier_isolation_invariants.md
+    - .nb/context/rules/open_source_governance_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   concise:
     path: concise.md
     version: 7.5.0
-    last_modified: '2026-11-29'
-    content_hash: 5764450573e33e4b93c73e10701d2a769f3285de77d19eeedc68324502a18968
-    line_count: 66
+    last_modified: '2026-12-23'
+    content_hash: 5ed56ecf5d0b0121db83642795720cb567b9b1587af41c92fb395734c61fd263
+    line_count: 95
     primary_purpose: Complete specification for agentic context
   detailed:
     path: detailed.md
     version: 7.5.0
-    last_modified: '2026-11-29'
-    content_hash: df954d6ea1364a5bc885dd5e005928dfa171cd11d0d0818ab443ae16202b34b9
-    line_count: 321
+    last_modified: '2026-12-23'
+    content_hash: 6dc00062659f0494658c41eba5132c50042f2ae7431859fba0019f19116b9329
+    line_count: 350
     primary_purpose: Extended implementation guide with IDE embedding and verification
       strategies
   readme:
     path: README.md
     version: 7.5.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     content_hash: b3d33a3af6add6d604b478b4ca2e58dcf6086afaa2fcc1e4446fdad5c65fe21e
     line_count: 29
     primary_purpose: Quick reference and navigation
@@ -68,15 +91,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_community_framework_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module master_parent_free
   pre_execution: percipience check --ast-prune --schema-lint

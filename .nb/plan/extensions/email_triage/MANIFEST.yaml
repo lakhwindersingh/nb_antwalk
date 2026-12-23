@@ -12,28 +12,55 @@ dependencies:
   - pos_projects
   - pos_vault
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  successors: []
+  emits:
+    capabilities:
+    - e_email_01
+    - e_email_02
+    - e_email_03
+    - e_email_04
+    - e_email_05
+    - e_email_06
+    - e_email_07
+    - e_email_08
+    specs:
+    - .nb/context/contracts/extension_email_triage_contract.yaml
+    - .nb/context/contracts/extension_email_triage_telemetry_schema.json
+    - .nb/context/rules/extension_email_triage_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Quick overview and value proposition
     content_hash: 2b4f7996c5017576464db9c48ef205a58c13be71f128644fc83feaf2949785bf
     line_count: 159
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Layerable extension specification
-    content_hash: 3313b3d51725a464c9b794d30724e5ceccb439b931f28d0a095c1b7732850e7b
-    line_count: 416
+    content_hash: 4815c05ce1422c297b14000a13ecfb6e5e4f2eacf81d049969cd1afde682d60c
+    line_count: 446
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Implementation blueprint and integration points
-    content_hash: 6d1c721c019e103949c5e45901699c7e6cb73e3d7d1cb72948832279026e7fa9
-    line_count: 466
+    content_hash: 2e1e638b014968124c46b93fd2a98f0066c902fa515a8053af2e49d606ac0232
+    line_count: 496
 key_capabilities:
 - E-EMAIL-01: IMAP/Gmail API Email Fetching & Sync
 - E-EMAIL-02: Intelligent Category Classification (Action Required, FYI, Newsletter,
@@ -84,15 +111,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_email_triage_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_email_triage
   pre_execution: percipience check --ast-prune --schema-lint

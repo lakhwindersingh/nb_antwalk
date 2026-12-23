@@ -8,25 +8,90 @@ parent_plan: null
 dependencies:
   requires: []
   enables: []
+plan_dag:
+  layer: 0
+  predecessors: []
+  successors:
+  - domain_personal_os
+  - extension_thought_to_project
+  - percipience_master_test_plan
+  emits:
+    capabilities:
+    - CAP-01
+    - CAP-02
+    - CAP-03
+    - CAP-04
+    - CAP-05
+    - CAP-06
+    - CAP-07
+    - CAP-08
+    - CAP-09
+    - CAP-10
+    - CAP-11
+    - CAP-12
+    - CAP-13
+    - CAP-14
+    - CAP-15
+    - CAP-16
+    - CAP-17
+    - CAP-18
+    - CAP-19
+    - CAP-20
+    - CAP-21
+    - CAP-22
+    - CAP-23
+    - CAP-24
+    - CAP-25
+    - CAP-26
+    - CAP-27
+    - CAP-28
+    - CAP-29
+    - CAP-30
+    - CAP-31
+    - CAP-32
+    - CAP-33
+    - CAP-34
+    - CAP-35
+    - CAP-36
+    - CAP-37
+    - IMPL-1.1
+    - IMPL-1.2
+    - IMPL-2.1
+    - IMPL-2.2
+    - IMPL-3.1
+    - IMPL-4.1
+    - IMPL-5.1
+    specs:
+    - .nb/context/contracts/framework_telemetry_schema.json
+    - .nb/context/contracts/master_parent_framework_contract.yaml
+    - .nb/context/rules/parent_framework_invariants.md
+    - .nb/context/rules/zero_trust_mesh_security_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   concise:
     path: concise.md
     version: 7.5.0
-    last_modified: '2026-11-29'
-    content_hash: b436c899ff38b1d5293c3554c81087f842a85d13fdb8375f08b30530b6c37ad4
-    line_count: 188
+    last_modified: '2026-12-23'
+    content_hash: 914b16b03e3a4d782a0fb01b0f9fd1126f6b723a176ff03937aa071d872761f4
+    line_count: 224
     primary_purpose: Complete specification for agentic context
   detailed:
     path: detailed.md
     version: 7.5.0
-    last_modified: '2026-11-29'
-    content_hash: 5d939396e1d54a62f03afb38a5a3ca394f72900278ef1c404056387c1682c89b
-    line_count: 1707
+    last_modified: '2026-12-23'
+    content_hash: 5116eec27bc6cd4bb681ff561281299b21e4de52e94c5eae03756fd6a601aa59
+    line_count: 1736
     primary_purpose: Extended implementation guide with complete capability breakdowns
   readme:
     path: README.md
     version: 7.5.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     content_hash: 4649e01c955f52ab9a97668f4e8decb20c7ebf9de2adbbb50b688882728bb1a4
     line_count: 29
     primary_purpose: Quick reference and navigation
@@ -72,15 +137,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_parent_framework_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module master_parent_framework
   pre_execution: percipience check --ast-prune --schema-lint

@@ -75,6 +75,29 @@ dependencies:
   requires:
   - personal_os
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  successors: []
+  emits:
+    capabilities:
+    - autonomous_extensions_derivation_execution_engine
+    - cryptographic_state_ledger_verification
+    - native_apple_apps_with_siri_integration_architecture
+    - zero_drift_invariant_gatekeeper_compliance
+    specs:
+    - .nb/context/contracts/extension_native_apple_siri_contract.yaml
+    - .nb/context/contracts/extension_native_apple_siri_telemetry_schema.json
+    - .nb/context/rules/extension_native_apple_siri_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 integration_points:
 - pillar: thoughts
   operations:
@@ -157,33 +180,24 @@ file_versions:
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: c460c0d3e966f27934052aa11dc2781498a6d55731bff7d59372d1df7d88f4bc
-    line_count: 39
+    last_modified: '2026-12-23'
+    content_hash: 415e527bc5e3cf65ec89ee6611a4d17b53fe4c009d979a4a04ee530b772a153a
+    line_count: 69
     primary_purpose: Concise specification
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: c2dd6ae35d1f8b09af6ab7652eca3c1441a0ad4f9ff7c1ea46c45b1662c184db
-    line_count: 733
+    last_modified: '2026-12-23'
+    content_hash: 50b80d8437f84ca88b8f80a6ee8f82573361fecbf411038ef51bdda2dcd8da5d
+    line_count: 763
     primary_purpose: Detailed specification
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     content_hash: 6dab16c3af2c894ffcf0331abbe0a409f188eae2a36395e21c5788537374287b
     line_count: 886
     primary_purpose: Readme specification
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_native_apple_siri_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_native_apple_siri
   pre_execution: percipience check --ast-prune --schema-lint

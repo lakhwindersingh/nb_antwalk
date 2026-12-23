@@ -29,6 +29,44 @@ dependencies:
   requires:
   - master_parent_framework
   enables: []
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_parent_framework
+    consumes:
+      capabilities:
+      - CAP-01
+      - CAP-02
+      - CAP-03
+      - CAP-05
+      - CAP-08
+      - CAP-16
+      - CAP-37
+      specs:
+      - .nb/context/contracts/master_parent_framework_contract.yaml
+  successors: []
+  emits:
+    capabilities:
+    - 18_subsystem_test_pyramid
+    - 4_tier_commercial_capability_regression_matrix
+    - automated_ai_failure_diagnosis_surgical_patching
+    - deepeval_ragas_genai_evaluation_harness
+    - owasp_llm_top_10_zero_trust_vulnerability_red_team
+    - playwright_1_48_web_quality_wcag_2_1_aa_ci
+    - pytest_8_4_allure_test_reporting
+    - terraform_multi_cloud_iac_assertion
+    specs:
+    - .nb/context/contracts/master_test_runner_contract.yaml
+    - .nb/context/contracts/test_telemetry_schema.json
+    - .nb/context/rules/test_pyramid_invariants.md
+    - .nb/context/rules/zero_regression_security_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 key_capabilities:
 - 18-Subsystem Test Pyramid
 - 4-Tier Commercial Capability Regression Matrix
@@ -38,15 +76,6 @@ key_capabilities:
 - Playwright 1.48+ Web Quality & WCAG 2.1 AA CI
 - Terraform Multi-Cloud IaC Assertion
 - Automated AI Failure Diagnosis & Surgical Patching
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_test_governance_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module test_governance
   post_execution: cargo test --workspace
@@ -72,28 +101,28 @@ file_versions:
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: 5c20b9f82e1f294491c296e8008569eb22e004d5ca8a1fa91e65c8f00d156a40
-    line_count: 99
+    last_modified: '2026-12-23'
+    content_hash: f6257fe7c90e27547f57b6c5399f71733107e1ff1c33976b6952e64b1a6c7a24
+    line_count: 132
     primary_purpose: High-density testing specification for rapid AI context ingestion
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: 60b05accb0b5d65da4fb2ea4a2eb7fb96f390dbf7fa75c0ba8071ae647aaeea0
-    line_count: 487
+    last_modified: '2026-12-23'
+    content_hash: 0af63c4da95d36085ebbaa154fcf5f6e5973ab76b5e27b4a146541e66ab9365c
+    line_count: 520
     primary_purpose: Comprehensive 360-degree test plan covering all 18 subsystems
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     content_hash: a4bafe9cd98a97dfef7329e3fd3b66d4aaaf771112cbdd0bd535de23f439d178
     line_count: 106
     primary_purpose: Space overview, test pyramid, and execution guide
   test_runner:
     path: test_runner.py
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     content_hash: fe087d22d52e4e61a89ca1569014f81fdea30f2204ed5891b5f4e423c88c1306
     line_count: 318
     primary_purpose: Automatable AI test orchestrator, reporting engine, and failure

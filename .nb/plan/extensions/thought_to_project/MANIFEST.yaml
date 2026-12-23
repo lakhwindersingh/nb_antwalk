@@ -11,11 +11,37 @@ dependencies:
   - domain_personal_os
   - master_parent_framework
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  - plan_id: master_parent_framework
+  successors: []
+  emits:
+    capabilities:
+    - e_thought_01
+    - e_thought_02
+    - e_thought_03
+    - e_thought_04
+    - e_thought_05
+    - e_thought_06
+    - e_thought_07
+    - e_thought_08
+    specs:
+    - .nb/context/contracts/thought_to_project_wire_contracts.yaml
+    - .nb/context/rules/personal_os_invariants.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Overview, end-to-end lifecycle flow, CLI commands, and integration
       guide
     content_hash: a1c50140d84904961a88961997014207e6695b85fe84a0c91ae486c60da619dc
@@ -23,19 +49,19 @@ file_versions:
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Layerable domain specification, Quad-Space mapping, wire contracts,
       and CI/CD bridge
-    content_hash: 92f7fe953f7261122c7cd652e8a6841f40654c8215e5d0457658b3bdb98ae380
-    line_count: 243
+    content_hash: 3522697cdf39c93690c6d4aade54f6831246de3fca18cfd38238805d7960de12
+    line_count: 274
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Exhaustive implementation blueprint, AST parsing algorithms,
       Petgraph DAGs, and worktree isolation
-    content_hash: 749c637610bc201d1e96f653effcdaa71941d168d64c768ef9413fe185b7ddce
-    line_count: 356
+    content_hash: 1f5deea8136fd6f70310a1a811a5de3ac6ddb6b91f3844caf9b98f6c5c75e7ff
+    line_count: 387
 key_capabilities:
 - E-THOUGHT-01: Thought AST Parsing & Actionability Evaluation (CommonMark AST to
     semantic readiness score)
@@ -90,15 +116,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_thought_to_project_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_thought_to_project
   pre_execution: percipience check --ast-prune --schema-lint

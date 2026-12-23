@@ -9,30 +9,73 @@ dependencies:
   requires:
   - master_parent_framework
   enables: []
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_parent_framework
+  successors:
+  - extension_email_triage
+  - extension_meeting_intelligence
+  - extension_native_android
+  - extension_native_apple_siri
+  - extension_proactive_intelligence
+  - extension_thought_to_project
+  - extension_voice_interface
+  emits:
+    capabilities:
+    - p_os_01
+    - p_os_02
+    - p_os_03
+    - p_os_04
+    - p_os_05
+    - p_os_06
+    - p_os_07
+    - p_os_08
+    - p_os_09
+    - p_os_10
+    - p_os_11
+    - p_os_12
+    - p_os_13
+    - p_os_14
+    - p_os_15
+    - p_os_16
+    - p_os_17
+    specs:
+    - .nb/context/contracts/personal_os_contract.yaml
+    - .nb/context/contracts/personal_os_telemetry_schema.json
+    - .nb/context/rules/personal_os_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   readme:
     path: README.md
     version: 1.2.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Quick navigation, architecture summary, and onboarding
     content_hash: ecad10bd7cc1859df0d02219aaed98cc772f41fd20bac248d6321950b61cea67
     line_count: 91
   concise:
     path: concise.md
     version: 1.2.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Concise layerable domain specification, wire contract definition,
       and lean 3-crate alternative
-    content_hash: 522ae979b7da2608b19c750dbe05d5c5079186b995d8d39f806e6c7af1265c51
-    line_count: 192
+    content_hash: 55403d3a13c748b5390c55b4eee754d1cbccc3d8998a2e89cf3b5e6192a8f19f
+    line_count: 222
   detailed:
     path: detailed.md
     version: 1.2.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Deep architectural blueprint, Rust crate design, SQLite schema,
       MCP catalog, and Section 8 Pragmatic Lean Architecture
-    content_hash: a2ea258921d32f064fc90d14dadf812533b7a693f6424e94202ac30f3b8cd384
-    line_count: 679
+    content_hash: eb5bf1e7501e5a74b257ee04616ce2eafba2962321df0de2aaaac6b154a0f0ee
+    line_count: 709
 key_capabilities:
 - P-OS-01: Multi-Workspace Project & Git Worktree Lifecycle Engine
 - P-OS-02: Content-Addressable Semantic File Indexer & Watcher Daemon
@@ -98,15 +141,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_personal_os_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module personal_os
   pre_execution: percipience check --ast-prune --schema-lint

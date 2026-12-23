@@ -9,28 +9,53 @@ dependencies:
   requires:
   - domain_personal_os
   enables: []
+plan_dag:
+  layer: 2
+  predecessors:
+  - plan_id: domain_personal_os
+  successors: []
+  emits:
+    capabilities:
+    - e_proact_01
+    - e_proact_02
+    - e_proact_03
+    - e_proact_04
+    - e_proact_05
+    - e_proact_06
+    specs:
+    - .nb/context/contracts/extension_proactive_intelligence_contract.yaml
+    - .nb/context/contracts/extension_proactive_intelligence_telemetry_schema.json
+    - .nb/context/rules/extension_proactive_intelligence_invariants.md
+    - .nb/context/rules/zero_drift_rules.md
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
 file_versions:
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Overview, user scenarios, insight examples, and CLI commands
     content_hash: 4dc74424211c02c978f1fc1755f3c077719d4dea51063f09d54e54985fd020cc
     line_count: 423
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-29'
+    last_modified: '2026-12-23'
     primary_purpose: Layerable specification, wire contracts, and statistical anomaly
       algorithms
-    content_hash: 749129418b0ff36f729e87f44f2ee694b004660a990d63252616633eda803f6f
-    line_count: 149
+    content_hash: 5a2a8b3f0e14fa9504841a219e5f7d10d64d2cfec51db6beddfe5289e61891cd
+    line_count: 179
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-29'
-    content_hash: ad55f49de45782d94e3680935a94d1e60f53c4054613e6b22d091c97c9609d76
-    line_count: 154
+    last_modified: '2026-12-23'
+    content_hash: db3e2f532c9dac1bdf4dac1e1cb0fad706a45669d577eb01b850c2e40ef48968
+    line_count: 184
     primary_purpose: Detailed specification
 key_capabilities:
 - E-PROACT-01: Baseline Statistical Learning Engine (Rolling 90-day window per pillar)
@@ -67,15 +92,6 @@ semantic_parity:
     handover_parity: 0.98
     doc_parity: 0.98
     supply_chain_parity: 0.99
-autonomous_execution:
-  orchestrator_agent: agent_sequential_plan_orchestrator
-  specialist_agent: agent_extension_proactive_intelligence_architect
-  execution_engine: dynamic_dag
-  worktree_isolation: true
-  max_healing_loops: 3
-  handoff_protocol: hmac_sha256_attested
-  anti_drift_gate: true
-  finops_metering: true
 lifecycle_hooks:
   pre_spawn: percipience worktree lease --module extension_proactive_intelligence
   pre_execution: percipience check --ast-prune --schema-lint

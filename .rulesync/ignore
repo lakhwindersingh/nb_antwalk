@@ -1,0 +1,19 @@
+# Percipience ignored paths — projected to every tool's ignore surface.
+# Canonical source: .rulesync/ignore  (never edit a generated ignore file)
+target/
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+*.log
+*.tmp
+.nb/keys/
+.nb/context/oidc_keys/

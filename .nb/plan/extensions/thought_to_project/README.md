@@ -17,14 +17,14 @@ The **Thought-to-Project Autonomous Plan Pipeline** bridges **`pos_thoughts`** (
 
 ```mermaid
 flowchart TD
-    Thought["1. Raw Thought / Idea (pos_thoughts)<br/>[[Distributed Cache Plugin]]"]
-    Evaluator["2. Thought AST & Actionability Evaluator<br/>(Calculates Readiness Score & Ambiguity Entropy)"]
-    SpecSynth["3. Autonomous MVS Synthesizer (CAP-01)<br/>(Extracts Requirements, Wire Contracts & Invariants)"]
-    PlanGen["4. Layerable Plan Generator<br/>(Compiles plan per custom_domain_layer_template.md)"]
-    TaskDAG["5. Petgraph Task Decomposer (pos_projects)<br/>(Creates Dependency DAG & Git Milestones)"]
-    Worktree["6. Ephemeral Git Worktree (CAP-05)<br/>(.nb/workspaces/subagent_thought_xyz/)"]
-    AutoCICD["7. Autonomous CI/CD Triad (CAP-16)<br/>(TDD Coding -> Bounded Self-Healing -> Merkle Seal)"]
-    Shipped["8. Merged & Synced Knowledge Loop<br/>(Thought updated with Commit Hash & Shipped Tag)"]
+    Thought["1. Raw Thought / Idea pos_thoughts (Distributed Cache Plugin)"]
+    Evaluator["2. Thought AST & Actionability Evaluator (Calculates Readiness Score & Ambiguity Entropy)"]
+    SpecSynth["3. Autonomous MVS Synthesizer CAP-01 (Extracts Requirements, Wire Contracts & Invariants)"]
+    PlanGen["4. Layerable Plan Generator (Compiles plan per custom_domain_layer_template.md)"]
+    TaskDAG["5. Petgraph Task Decomposer pos_projects (Creates Dependency DAG & Git Milestones)"]
+    Worktree["6. Ephemeral Git Worktree CAP-05 (.nb/workspaces/subagent_thought_xyz/)"]
+    AutoCICD["7. Autonomous CI/CD Triad CAP-16 (TDD Coding -> Bounded Self-Healing -> Merkle Seal)"]
+    Shipped["8. Merged & Synced Knowledge Loop (Thought updated with Commit Hash & Shipped Tag)"]
 
     Thought --> Evaluator
     Evaluator --> SpecSynth

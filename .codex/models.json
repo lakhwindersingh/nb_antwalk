@@ -1,0 +1,32 @@
+{
+  "_source": ".rulesync/models.json",
+  "default": "claude-3-7-sonnet",
+  "fallback": [
+    "claude-3-5-haiku",
+    "gemini-2.0-flash",
+    "gpt-4o-mini"
+  ],
+  "provider_agnostic": true,
+  "reference_models": {
+    "tier_a": [
+      "claude-3-7-sonnet",
+      "gemini-2.0-pro",
+      "gpt-4o",
+      "deepseek-r1"
+    ],
+    "tier_b": [
+      "claude-3-5-haiku",
+      "gemini-2.0-flash",
+      "gpt-4o-mini"
+    ]
+  },
+  "routing": {
+    "finops": "tier_b",
+    "gatekeeper": "tier_b",
+    "module_derivation": "tier_b",
+    "plan_root": "tier_a"
+  },
+  "tier_a": "claude-3-7-sonnet",
+  "tier_b": "claude-3-5-haiku",
+  "tier_c": "claude-3-5-haiku"
+}

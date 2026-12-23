@@ -200,14 +200,44 @@ If a subagent produces hallucinated or defective code during autonomous executio
 
 ```bash
 # 1. Audit context ledger and prompt manifest integrity
-./.nb/bin/percipience audit
+./percipience audit
 
 # 2. Test thought promotion and AST parsing
 cargo test -p pos_thoughts --test ast_actionability_test
 
 # 3. Test Petgraph task DAG decomposition and worktree provisioning
-cargo test -p pos_projects --test worktree_orchestration_test
+cargo test -p pos_core --test core_tests
 
 # 4. Run end-to-end simulated thought-to-plan pipeline
-cargo test -p pos_workflows --test thought_to_cicd_pipeline_test
+cargo test -p pos_thoughts --test integration_tests
 ```
+
+---
+
+## 7. Implementation Phases
+
+### Phase 1: AST Parsing & Readiness Score Calculation
+- `pos_thoughts` CommonMark AST parser (`pulldown-cmark`)
+- Readiness scoring algorithm ($S \ge 0.65$)
+- Extraction of technical nouns, code snippets, and wikilinks
+
+### Phase 2: Autonomous MVS Normalization & Ambiguity Resolution
+- Normalize informal thought notes into MVS YAML specs in `user/inputs/`
+- Ambiguity entropy evaluation ($E \le 0.40$)
+- Interactive RFC emission to `user/hitl/clarification_needed/`
+
+### Phase 3: Domain Plan Compilation & Task DAG Decomposition
+- Automated domain layer compilation per `custom_domain_layer_template.md`
+- Directed acyclic graph construction via `petgraph::Graph`
+- Dependency barrier verification and topological sort
+
+### Phase 4: Worktree Isolation & Autonomous CI/CD Triad Execution
+- Ephemeral git worktree allocation via `git2`
+- TDD test scaffolding and bounded self-repair loops ($\le 3$ retries)
+- Pre-commit 7-stage gatekeeper verification
+
+### Phase 5: Merkle State Sealing & Thought Note Backlink Closure
+- SHA-256 block hashing and append to `context_ledger.yaml`
+- Fast-forward merge of verified branch into `main`
+- Backlink git commit proof and Merkle receipt into source thought note
+

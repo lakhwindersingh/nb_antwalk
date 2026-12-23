@@ -1,7 +1,7 @@
 # 📊 Percipience Master Capability Cross-Reference Matrix
 
 > **Generated Automatically**: Certified via `.nb/plan/scripts/generate_capability_index.py`  
-> **Total Plans Tracked**: 10  
+> **Total Plans Tracked**: 11  
 
 ---
 
@@ -11,6 +11,7 @@
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | [`master_parent_framework`](./master/parent-master-plan) | `master` | `IMPLEMENTATION_READY` | `0.985` | ✅ Ready | 8 |
 | [`master_parent_free_community`](./master/parent-master-free-plan) | `master` | `IMPLEMENTATION_READY` | `0.985` | ✅ Ready | 5 |
+| [`percipience_master_test_plan`](./test) | `test` | `COMPLETED` | `0.985` | ✅ Ready | 8 |
 | [`domain_personal_os`](./personal_os) | `domain` | `IMPLEMENTATION_READY` | `0.985` | ✅ Ready | 17 |
 | [`extension_email_triage`](./extensions/email_triage) | `extensions` | `IMPLEMENTATION_READY` | `0.985` | ✅ Ready | 8 |
 | [`extension_meeting_intelligence`](./extensions/meeting_intelligence) | `extensions` | `IMPLEMENTATION_READY` | `0.985` | ✅ Ready | 8 |
@@ -48,6 +49,20 @@
   - Tree-Sitter AST Token Reduction (60-80%)
   - SHA-256 Merkle Ledger State Chaining
   - Basic Autonomous CI/CD Self-Repair Loop
+
+### `percipience_master_test_plan`: Percipience Master Test Governance & AI-Assisted Verification Framework
+- **Location**: [test](./test)
+- **Layer**: `test`
+- **Requires**: `master_parent_framework`
+- **Key Capabilities**:
+  - 18-Subsystem Test Pyramid
+  - 4-Tier Commercial Capability Regression Matrix
+  - OWASP LLM Top 10 & Zero-Trust Vulnerability Red Team
+  - Pytest 8.4+ Allure Test Reporting
+  - DeepEval & Ragas GenAI Evaluation Harness
+  - Playwright 1.48+ Web Quality & WCAG 2.1 AA CI
+  - Terraform Multi-Cloud IaC Assertion
+  - Automated AI Failure Diagnosis & Surgical Patching
 
 ### `domain_personal_os`: Personal OS (Rust-based Agentic Life Operating System)
 - **Location**: [personal_os](./personal_os)

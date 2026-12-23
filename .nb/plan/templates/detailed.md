@@ -4,6 +4,14 @@ plan_type: "layerable_domain_plan"
 plan_id: "domain_{{DOMAIN_SLUG}}"
 name: "{{DOMAIN_NAME}} (Detailed Implementation Blueprint)"
 parent_master_plan: "{{PARENT_PLAN:-master/parent-master-plan/detailed.md}}"
+plan_dag:
+  layer: '{{DAG_LAYER:-1}}'
+  predecessors:
+  - plan_id: master_parent_framework
+  successors: []
+  emits:
+    capabilities: ['{{DOMAIN_CAPABILITY_1_SLUG:-domain_capability_one}}', '{{DOMAIN_CAPABILITY_2_SLUG:-domain_capability_two}}']
+    specs: [.nb/context/contracts/{{DOMAIN_WIRE_CONTRACT_1}}.yaml, .nb/context/contracts/{{DOMAIN_WIRE_CONTRACT_2}}.json]
 maturity:
   stage: "IMPLEMENTATION_READY"
   implementation_status: "production_runtime"

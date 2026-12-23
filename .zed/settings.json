@@ -1,0 +1,71 @@
+{
+  "mcpServers": {
+    "ast_optimizer": {
+      "args": [
+        ".nb/bin/percipience",
+        "optimize"
+      ],
+      "command": "python3",
+      "description": "Polyglot Tree-Sitter 6D AST skeletonization and token pruning engine (cuts prompt overhead by 60-85%).",
+      "env": {
+        "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core"
+      }
+    },
+    "gatekeeper": {
+      "args": [
+        ".nb/bin/percipience",
+        "gate"
+      ],
+      "command": "python3",
+      "description": "Automated 7-stage CI/CD gatekeeper validating wire contracts, security invariants, and test regressions.",
+      "env": {
+        "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core"
+      }
+    },
+    "living_doc_engine": {
+      "args": [
+        ".nb/bin/percipience",
+        "doc"
+      ],
+      "command": "python3",
+      "description": "AST-to-Mermaid architecture synchronizer and living contract documentation generator.",
+      "env": {
+        "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core"
+      }
+    },
+    "merkle_auditor": {
+      "args": [
+        ".nb/bin/percipience",
+        "audit"
+      ],
+      "command": "python3",
+      "description": "Cryptographic SHA-256 Merkle DAG state auditor, recovery point validator, and maturity scorecard evaluator.",
+      "env": {
+        "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core"
+      }
+    },
+    "percipience": {
+      "args": [
+        ".nb/bin/percipience"
+      ],
+      "command": "python3",
+      "description": "Percipience Context Engineering CLI for running multi-agent workflows, managing worktrees, and auditing Merkle ledger.",
+      "env": {
+        "PERCIPIENCE_AST_COMPRESSION": "1",
+        "PERCIPIENCE_TERMINAL_MODE": "1",
+        "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core"
+      }
+    },
+    "worktree_manager": {
+      "args": [
+        ".nb/bin/percipience",
+        "worktree"
+      ],
+      "command": "python3",
+      "description": "Ephemeral Git worktree allocator and concurrency isolator preventing workspace clobbering.",
+      "env": {
+        "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core"
+      }
+    }
+  }
+}

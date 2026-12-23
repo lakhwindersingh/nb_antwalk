@@ -1,0 +1,8 @@
+{
+  "block_id": 13,
+  "block_hash": "ce1562e7e723860ad878031c06360bd813a77fa0d05403bdb0839bb504cc3664",
+  "merkle_root": "e56bb4903650041d87ebac89f23d5beb31a6387ac1a78c24dca49b801dc0560c",
+  "timestamp": "2026-10-04T23:24:51Z",
+  "retention_days": 365,
+  "compliance_rule": "SEC-17a-4-COMPLIANCE"
+}

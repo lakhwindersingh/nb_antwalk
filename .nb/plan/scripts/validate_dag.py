@@ -22,6 +22,7 @@ REQUIRED_V3_KEYS = [
     "status",
     "maturity",
     "dependencies",
+    "plan_dag",
     "semantic_parity",
     "key_capabilities",
     "file_versions"
@@ -175,6 +176,154 @@ class PlanDagValidator:
                 layer = self.manifests[p].get("layer", "master")
                 print(f"   [{idx:02d}] {p} ({layer})")
 
+    def _read_frontmatter(self, path: Path) -> Dict[str, Any]:
+        """Parse the YAML front-matter of a markdown plan document."""
+        if not path.exists():
+            return {}
+        text = path.read_text(encoding="utf-8")
+        if not text.startswith("---"):
+            return {}
+        lines = text.splitlines()
+        if lines[0].strip() != "---":
+            return {}
+        for idx in range(1, len(lines)):
+            if lines[idx].strip() == "---":
+                try:
+                    return yaml.safe_load("\n".join(lines[1:idx])) or {}
+                except Exception as exc:  # pragma: no cover - defensive
+                    self.errors.append(f"Invalid front-matter YAML in {path}: {exc}")
+                    return {}
+        return {}
+
+    def validate_plan_dag(self):
+        """Validate the materialized `plan_dag` block and its markdown mirror."""
+        for plan_id, manifest in self.manifests.items():
+            rel_path = self.plan_paths[plan_id].relative_to(self.plan_root)
+            block = manifest.get("plan_dag")
+            if not isinstance(block, dict):
+                self.errors.append(f"[{rel_path}] {plan_id}: 'plan_dag' must be a mapping")
+                continue
+
+            required = {"layer", "predecessors", "successors", "emits"}
+            missing = required - set(block)
+            if missing:
+                self.errors.append(
+                    f"[{rel_path}] {plan_id}: plan_dag missing keys {sorted(missing)}"
+                )
+                continue
+
+            layer = block.get("layer")
+            if not isinstance(layer, int) or layer < 0:
+                self.errors.append(f"[{rel_path}] {plan_id}: plan_dag.layer must be a non-negative integer")
+                continue
+
+            predecessors = block.get("predecessors") or []
+            successors = block.get("successors") or []
+            emits = block.get("emits") or {}
+
+            if not isinstance(predecessors, list) or not isinstance(successors, list):
+                self.errors.append(f"[{rel_path}] {plan_id}: plan_dag edges must be lists")
+                continue
+            if not isinstance(emits, dict):
+                self.errors.append(f"[{rel_path}] {plan_id}: plan_dag.emits must be a mapping")
+                continue
+
+            emit_caps = set(emits.get("capabilities") or [])
+            emit_specs = set(emits.get("specs") or [])
+
+            pred_layers: List[int] = []
+            for pred in predecessors:
+                if not isinstance(pred, dict) or "plan_id" not in pred:
+                    self.errors.append(f"[{rel_path}] {plan_id}: malformed predecessor entry {pred!r}")
+                    continue
+                pred_id = pred["plan_id"]
+                if pred_id == plan_id:
+                    self.errors.append(f"[{rel_path}] {plan_id}: lists itself as a predecessor")
+                    continue
+                parent = self.manifests.get(pred_id)
+                if parent is None:
+                    self.errors.append(f"[{rel_path}] {plan_id}: predecessor '{pred_id}' does not exist")
+                    continue
+                parent_block = parent.get("plan_dag") or {}
+                pred_layers.append(parent_block.get("layer", 0))
+                if plan_id not in (parent_block.get("successors") or []):
+                    self.errors.append(
+                        f"[{rel_path}] {plan_id}: predecessor '{pred_id}' does not list '{plan_id}' as a successor"
+                    )
+                if parent_block.get("layer", 0) >= layer:
+                    self.errors.append(
+                        f"[{rel_path}] {plan_id}: layer {layer} not greater than predecessor '{pred_id}' layer {parent_block.get('layer')}"
+                    )
+                consumes = pred.get("consumes")
+                if isinstance(consumes, dict):
+                    for cap in consumes.get("capabilities") or []:
+                        if cap not in set((parent_block.get("emits") or {}).get("capabilities") or []):
+                            self.errors.append(
+                                f"[{rel_path}] {plan_id}: consumes capability '{cap}' not emitted by '{pred_id}'"
+                            )
+                    for spec in consumes.get("specs") or []:
+                        if spec not in set((parent_block.get("emits") or {}).get("specs") or []):
+                            self.errors.append(
+                                f"[{rel_path}] {plan_id}: consumes spec '{spec}' not emitted by '{pred_id}'"
+                            )
+
+            for succ_id in successors:
+                child = self.manifests.get(succ_id)
+                if child is None:
+                    self.errors.append(f"[{rel_path}] {plan_id}: successor '{succ_id}' does not exist")
+                    continue
+                child_preds = (child.get("plan_dag") or {}).get("predecessors") or []
+                if not any(p.get("plan_id") == plan_id for p in child_preds if isinstance(p, dict)):
+                    self.errors.append(
+                        f"[{rel_path}] {plan_id}: successor '{succ_id}' does not list '{plan_id}' as a predecessor"
+                    )
+
+            expected_layer = (max(pred_layers) + 1) if pred_layers else 0
+            if layer != expected_layer:
+                self.errors.append(
+                    f"[{rel_path}] {plan_id}: plan_dag.layer is {layer}, expected topological depth {expected_layer}"
+                )
+
+            # Ensure the markdown header mirrors the manifest block exactly.
+            for doc in ("concise.md", "detailed.md"):
+                doc_path = self.plan_paths[plan_id] / doc
+                front = self._read_frontmatter(doc_path)
+                if not front:
+                    continue
+                header_block = front.get("plan_dag")
+                if not isinstance(header_block, dict):
+                    self.errors.append(f"[{rel_path}] {plan_id}: {doc} front-matter missing 'plan_dag'")
+                    continue
+                normalized_header = {
+                    "layer": header_block.get("layer"),
+                    "predecessors": header_block.get("predecessors") or [],
+                    "successors": header_block.get("successors") or [],
+                    "emits": {
+                        "capabilities": (header_block.get("emits") or {}).get("capabilities") or [],
+                        "specs": (header_block.get("emits") or {}).get("specs") or [],
+                    },
+                }
+                normalized_manifest = {
+                    "layer": layer,
+                    "predecessors": predecessors,
+                    "successors": successors,
+                    "emits": {
+                        "capabilities": emits.get("capabilities") or [],
+                        "specs": emits.get("specs") or [],
+                    },
+                }
+                if normalized_header != normalized_manifest:
+                    self.errors.append(
+                        f"[{rel_path}] {plan_id}: {doc} front-matter plan_dag drifted from MANIFEST.yaml (run scripts/build_plan_dag.py)"
+                    )
+
+                for required_block in ("maturity", "semantic_parity", "autonomous_execution"):
+                    if not isinstance(front.get(required_block), dict):
+                        self.errors.append(
+                            f"[{rel_path}] {plan_id}: {doc} front-matter missing '{required_block}' "
+                            f"(ACTION_REQUIRED: add '{required_block}' or run python3 .nb/plan/scripts/build_plan_dag.py)"
+                        )
+
     def run(self) -> bool:
         print(f"🔍 Validating Plan Manifests in: {self.plan_root}")
         self.discover_plans()
@@ -182,6 +331,7 @@ class PlanDagValidator:
 
         self.validate_schema_compliance()
         self.validate_dependencies_and_cycles()
+        self.validate_plan_dag()
 
         if self.warnings:
             print("\n⚠️  Warnings:")

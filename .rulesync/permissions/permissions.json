@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "default": "deny",
+  "deny": [
+    "rm -rf /",
+    "rm -rf ~",
+    "git push --force",
+    "git reset --hard",
+    "curl * | sh",
+    "wget * | sh",
+    ":(){ :|:& };:",
+    "chmod -R 777 /",
+    "dd if=* of=/dev/*"
+  ],
+  "ask": [
+    "git push",
+    "git commit",
+    "pip install",
+    "cargo install",
+    "npm install -g",
+    "docker run",
+    "kubectl apply"
+  ],
+  "allow": [
+    "cargo build",
+    "cargo test",
+    "cargo fmt",
+    "pytest",
+    "percipience rulesync check",
+    "percipience audit",
+    "percipience gate"
+  ],
+  "protected_paths": [
+    ".git",
+    ".nb/keys",
+    ".nb/context/oidc_keys"
+  ]
+}

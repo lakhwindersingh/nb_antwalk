@@ -1,0 +1,11 @@
+{
+  "stage": "post_compression",
+  "mandatory": true,
+  "capability": "CAP-37 / IMPL-3.1",
+  "command": "percipience rulesync generate --targets \"*\" --features \"*\"",
+  "ordering": "after context compression, strictly before the Merkle seal",
+  "followed_by": "percipience rulesync check --targets \"*\" --features \"*\"",
+  "on_drift": "RULESYNC_PROJECTION_DRIFT",
+  "on_missing_tree": "RULESYNC_UNAVAILABLE",
+  "seal_blocked_until_clean": true
+}

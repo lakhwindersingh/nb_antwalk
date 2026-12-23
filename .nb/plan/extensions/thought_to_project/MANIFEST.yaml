@@ -15,7 +15,7 @@ file_versions:
   readme:
     path: README.md
     version: 1.0.0
-    last_modified: '2026-11-19'
+    last_modified: '2026-11-29'
     primary_purpose: Overview, end-to-end lifecycle flow, CLI commands, and integration
       guide
     content_hash: a1c50140d84904961a88961997014207e6695b85fe84a0c91ae486c60da619dc
@@ -23,19 +23,19 @@ file_versions:
   concise:
     path: concise.md
     version: 1.0.0
-    last_modified: '2026-11-19'
+    last_modified: '2026-11-29'
     primary_purpose: Layerable domain specification, Quad-Space mapping, wire contracts,
       and CI/CD bridge
-    content_hash: dd3736ef1d210db31495a7ec3c56d349b281ac76e6123d62e92d867dd4c1a6aa
-    line_count: 213
+    content_hash: 92f7fe953f7261122c7cd652e8a6841f40654c8215e5d0457658b3bdb98ae380
+    line_count: 243
   detailed:
     path: detailed.md
     version: 1.0.0
-    last_modified: '2026-11-19'
+    last_modified: '2026-11-29'
     primary_purpose: Exhaustive implementation blueprint, AST parsing algorithms,
       Petgraph DAGs, and worktree isolation
-    content_hash: 5be0978a991d4922ba133bf5e507c667dfbb3725e96f78bd4c59d15357e07bba
-    line_count: 326
+    content_hash: 749c637610bc201d1e96f653effcdaa71941d168d64c768ef9413fe185b7ddce
+    line_count: 356
 key_capabilities:
 - E-THOUGHT-01: Thought AST Parsing & Actionability Evaluation (CommonMark AST to
     semantic readiness score)

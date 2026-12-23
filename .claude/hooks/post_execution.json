@@ -1,0 +1,11 @@
+{
+  "capability": "CAP-37 / IMPL-3.1",
+  "command": "percipience rulesync generate --targets \"*\" --features \"*\"",
+  "escalation": "HITL_QUARANTINE",
+  "followed_by": "percipience rulesync check --targets \"*\" --features \"*\"",
+  "mandatory": true,
+  "on_drift": "RULESYNC_PROJECTION_DRIFT",
+  "on_missing_tree": "RULESYNC_UNAVAILABLE",
+  "self_heal_attempts": 3,
+  "stage": "post_execution"
+}

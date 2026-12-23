@@ -1,0 +1,74 @@
+schema_version: 3.0.0
+plan_type: layerable_domain_plan
+plan_id: domain_sample_feature
+plan_name: Sample Domain Feature Plan
+version: 1.0.0
+layer: l1
+status: active
+maturity:
+  stage: IMPLEMENTATION_READY
+  implementation_status: structured_specification
+  test_coverage: 100
+  production_ready: true
+semantic_parity:
+  composite_score: 0.990
+  gate_status: PASSED
+  vectors:
+    ast_parity: 0.99
+    contract_parity: 0.99
+    behavior_parity: 0.99
+    handover_parity: 0.99
+    doc_parity: 0.99
+    supply_chain_parity: 0.99
+dependencies:
+  requires:
+  - master_parent_free_community
+  enables: []
+plan_dag:
+  layer: 1
+  predecessors:
+  - plan_id: master_parent_free_community
+    consumes:
+      capabilities: []
+      specs: []
+  successors: []
+  emits:
+    capabilities:
+    - sample_api_capability
+    - sample_data_capability
+    specs:
+    - .nb/context/contracts/sample_feature_contract.yaml
+autonomous_execution:
+  orchestrator_agent: agent_sequential_plan_orchestrator
+  execution_engine: dynamic_dag
+  worktree_isolation: true
+  max_healing_loops: 3
+  handoff_protocol: hmac_sha256_attested
+  anti_drift_gate: true
+  finops_metering: true
+lifecycle_hooks:
+  pre_execution: .nb/bin/percipience plan evaluate --target domain_sample_feature --tier free --enforce
+  post_execution: .nb/bin/percipience rulesync generate --targets "*" --features "*"
+  pre_merge_gate: .nb/bin/percipience gate
+specification_contracts:
+  wire_contracts:
+  - path: .nb/context/contracts/sample_feature_contract.yaml
+    type: HTTP_OR_RPC
+    strict_mode: true
+  invariant_rules:
+  - path: .nb/context/rules/sample_feature_rule.md
+    type: INVARIANT_POLICY
+    enforcement: STRICT_BLOCKING
+model_tiering_policy:
+  provider_agnostic: true
+  fallback_protocol: cascade_downward
+  allow_local_slm_fallback: true
+files:
+- path: concise.md
+  type: specification_concise
+- path: detailed.md
+  type: specification_detailed
+- path: README.md
+  type: documentation_overview
+- path: MANIFEST.yaml
+  type: manifest

@@ -27,6 +27,8 @@ TARGET_REPOS = [
     Path("/Users/lakhwinder/PycharmProjects/nb_spanishfly"),
     Path("/Users/lakhwinder/RustroverProjects/nb_cicada"),
     Path("/Users/lakhwinder/RustroverProjects/nb_antwalk"),
+    Path("/Users/lakhwinder/RustroverProjects/nb_bugs"),
+    Path("/Users/lakhwinder/PycharmProjects/nb_beetlewing"),
 ]
 
 # Standard master specs matching Schema v3.0
@@ -378,7 +380,23 @@ def sync_core_framework(target_repo: Path):
         print(f"  ✓ .nb/plan/sync_plan_versions.py -> scripts/sync_plan_versions.py")
     except Exception as e:
         copy_file(src_scripts / "sync_plan_versions.py", symlink_path, make_executable=True)
-        print(f"  ✓ .nb/plan/sync_plan_versions.py (copied)")
+    # 5b. Ensure baseline master plans, checklists, and bootstrap sequence exist
+    master_dir = target_repo / ".nb" / "plan" / "master"
+    master_dir.mkdir(parents=True, exist_ok=True)
+    for master_sub in ["parent-master-free-plan", "parent-master-plan"]:
+        dst_plan = master_dir / master_sub
+        if not dst_plan.exists():
+            src_plan = SOURCE_ROOT / ".nb" / "plan" / "master" / master_sub
+            if src_plan.exists():
+                shutil.copytree(src_plan, dst_plan, dirs_exist_ok=True)
+                print(f"  ✓ .nb/plan/master/{master_sub} (initialized)")
+    for master_file in ["bootstrap_sequence.yaml", "PHASE_1_CAPABILITY_CHECKLIST.md"]:
+        dst_file = master_dir / master_file
+        if not dst_file.exists():
+            src_file = SOURCE_ROOT / ".nb" / "plan" / "master" / master_file
+            if src_file.exists():
+                copy_file(src_file, dst_file)
+                print(f"  ✓ .nb/plan/master/{master_file}")
 
     # 6. Test Runner in .nb/plan/test/ if test space exists
     test_space = target_repo / ".nb" / "plan" / "test"

@@ -27,7 +27,7 @@ Using `pulldown-cmark`, the engine parses raw thoughts into a structured AST:
 - **Wikilinks**: Traversed as dependency pointers (`[[Concept A]]` indicates dependency or semantic relation).
 - **Checklists**: Extracted as explicit user-specified deliverables.
 
-### 1.2. Actionability Readiness Score ($S$)
+### 1.2. Actionability Readiness Score ($S$) & Autonomous MVS Derivation (`CAP-01`)
 Before promoting a thought into a software plan, the engine evaluates its implementation readiness:
 $$S = \min\left(1.0, \; w_h \cdot H + w_c \cdot C + w_l \cdot L + w_t \cdot T\right)$$
 Where:
@@ -36,14 +36,14 @@ Where:
 - $L$: Connected wikilinks count normalized ($L = \min(1.0, \frac{\text{links}}{3})$).
 - $T$: Technical noun density extracted via fast local POS tagging.
 - Default weights: $w_h = 0.20, w_c = 0.35, w_l = 0.20, w_t = 0.25$.
-- **Threshold**: If $S \ge 0.65$, the thought qualifies for autonomous plan compilation.
+- **Threshold**: If $S \ge 0.65$, the thought qualifies for autonomous plan compilation under `CAP-01`.
 
-### 1.3. Ambiguity Entropy Formulation ($E$)
-To prevent subagents from hallucinating undefined business logic, ambiguity entropy is computed:
+### 1.3. Ambiguity Entropy Formulation ($E$) & Interactive Clarification (`CAP-35`)
+To prevent subagents from hallucinating undefined business logic, ambiguity entropy is computed per `CAP-35`:
 $$E = -\sum_{i=1}^{N} p_i \log_2(p_i)$$
 Where $p_i$ represents the uncertainty distribution across core architectural dimensions (Data Model, API Contract, Error Handling, Concurrency Model).
 - If $E \le 0.40$: Autonomous derivation proceeds immediately.
-- If $E > 0.40$: Autonomous execution pauses; a structured Clarification RFC is drafted in `user/hitl/clarification_rfcs/`.
+- If $E > 0.40$: Autonomous execution pauses; a structured Clarification RFC is drafted in `user/hitl/clarification_needed/` per `CAP-35`.
 
 ---
 
@@ -117,19 +117,19 @@ CREATE TABLE IF NOT EXISTS pipeline_task_nodes (
 ---
 
 ## 4. Git Worktree & CI/CD Triad Integration
-
-### 4.1. Worktree Isolation Protocol
+ 
+### 4.1. Worktree Isolation Protocol (`CAP-05`)
 1. Subagent receives task DAG from `pos_projects`.
-2. Invokes `git2::Repository::worktree()` to create `.nb/workspaces/subagent_<slug>_<timestamp>/` branching from `main`.
+2. Invokes `git2::Repository::worktree()` to create `.nb/workspaces/subagent_<slug>_<timestamp>/` branching from `main` per `CAP-05`.
 3. Sets up local environment and executes all file edits, formatting, and test suites exclusively in the sandboxed directory.
 4. The user's active checkout on `main` is completely protected from uncommitted scratch diffs.
-
-### 4.2. Autonomous CI/CD Triad Loop (`.nb/core/autonomous_cicd.py`)
+ 
+### 4.2. Autonomous CI/CD Triad Loop (`CAP-16`)
 - **Step 1 (Scaffolding)**: Generates wire contracts in `context/contracts/` and Serde DTOs in `shared/contracts/`.
-- **Step 2 (TDD Scaffolding)**: Generates failing test suites matching requirements.
+- **Step 2 (TDD Scaffolding)**: Generates failing test suites matching requirements per `CAP-16`.
 - **Step 3 (Implementation)**: Implements production logic in `workplace/modules/`.
 - **Step 4 (Verification Gate)**: Runs `cargo test -p <module>`. If tests fail, `DiagnosticLogPruner` extracts AST error slices and reprompts `agent_autonomous_coder` with a hard ceiling of 3 retries.
-- **Step 5 (Merkle Sealing)**: Computes SHA-256 hash of diff, appends transition block to `context_ledger.yaml`, and fast-forward merges the verified branch to `main`.
+- **Step 5 (Merkle Sealing)**: Computes SHA-256 hash of diff, appends transition block to `context_ledger.yaml` under `CAP-08`, and fast-forward merges the verified branch to `main`.
 - **Step 6 (Knowledge Closure)**: Calls `pos_thoughts::update_note()` to append:
   ```markdown
   ---
@@ -324,3 +324,33 @@ cargo test -p pos_thoughts --test integration_tests
 ./percipience gate
 ./percipience parity recalculate --plan-dir .nb/plan/extensions/thought_to_project
 ```
+
+---
+
+## 12. Implementation Phases
+
+### Phase 1: AST Parsing & Readiness Score Calculation
+- Implement `CommonMark` AST extractor in `pos_thoughts::ast`
+- Formulate mathematical actionability score ($S = \min(1.0, w_h \cdot H + w_c \cdot C + w_l \cdot L + w_t \cdot T)$)
+- Extract technical entity graph, code language blocks, and wikilinks
+
+### Phase 2: Autonomous MVS Normalization & Ambiguity Resolution
+- Normalize raw notes into structured Minimum Viable Set specifications
+- Evaluate Shannon entropy ($E = -\sum p_i \log_2 p_i$) across architectural dimensions
+- Route ambiguous thoughts ($E > 0.40$) to `user/hitl/clarification_needed/`
+
+### Phase 3: Domain Plan Compilation & Task DAG Decomposition
+- Auto-generate standardized domain specifications adhering to `custom_domain_layer_template.md`
+- Deconstruct requirements into directed acyclic dependency graphs via `petgraph`
+- Enforce cycle freedom and compute parallel wave batches
+
+### Phase 4: Worktree Isolation & Autonomous CI/CD Triad Execution
+- Provision ephemeral git worktree enclaves (`.nb/workspaces/subagent_<slug>/`) via `git2`
+- Scaffold failing TDD assertions and implement production logic in `workplace/modules/`
+- Enforce bounded self-healing loops ($\le 3$ retries) with diagnostic AST pruner
+
+### Phase 5: Merkle State Sealing & Thought Note Backlink Closure
+- Generate cryptographic HMAC-SHA256 transition block in `context_ledger.yaml`
+- Atomically fast-forward merge verified feature branch to `main`
+- Backlink git commit SHA and Merkle block receipt into originating Zettelkasten note
+

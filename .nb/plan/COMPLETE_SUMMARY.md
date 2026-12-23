@@ -607,7 +607,6 @@ cargo init --lib workplace/modules/pos_vault
 │   ├── parent-master-plan/  # Full 36-capability spec
 │   └── parent-master-free-plan/ # Community distribution
 ├── INTERACTION_POINTS.md     # Master interaction mechanisms topology
-├── NATIVE_SIRI_SUMMARY.md    # Native Apple Siri summary
 └── USE_CASES_AND_MARKET_VALUE.md # Commercial use cases, ROI & market valuation
 
 .nb/context/

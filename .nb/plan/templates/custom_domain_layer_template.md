@@ -40,9 +40,9 @@ token_budget:
 
 # Layerable Context Engineering Plan: {{DOMAIN_NAME}} Space
 
-> **Standard Template Kit**: [`.nb/plan/templates/`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/templates/)  
-> **Parent Master Framework**: [`.nb/plan/master/parent-master-plan/`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/master/parent-master-plan/)  
-> **Automated Validation Suite**: [`bash .nb/plan/scripts/validate.sh`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/scripts/validate.sh)
+> **Standard Template Kit**: [`.nb/plan/templates/`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/templates/)  
+> **Parent Master Framework**: [`.nb/plan/master/parent-master-plan/`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/master/parent-master-plan/)  
+> **Automated Validation Suite**: [`bash .nb/plan/scripts/validate.sh`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/scripts/validate.sh)
 
 ---
 

@@ -1,10 +1,9 @@
 # Standard Template Suite for Percipience Canonical Domain Plans (v3.0)
 
-> **Target Directory**: [`.nb/plan/templates/`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/templates/)  
-> **Reference Schema**: [`.nb/plan/MANIFEST_SCHEMA.json`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/MANIFEST_SCHEMA.json)  
-> **Parity Audit Checklist**: [`.nb/plan/PARITY_AUDIT_CHECKLIST.md`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/PARITY_AUDIT_CHECKLIST.md)  
-> **Automated Validation Suite**: [`bash .nb/plan/scripts/validate.sh`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/scripts/validate.sh)  
-> **Sync Utility**: [`python3 .nb/plan/scripts/sync_plan_versions.py`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/scripts/sync_plan_versions.py)
+> **Target Directory**: [`.nb/plan/templates/`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/templates/)  
+> **Reference Schema**: [`.nb/plan/MANIFEST_SCHEMA.json`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/MANIFEST_SCHEMA.json)  
+> **Automated Validation Suite**: [`bash .nb/plan/scripts/validate.sh`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/scripts/validate.sh)  
+> **Sync Utility**: [`python3 .nb/plan/scripts/sync_plan_versions.py`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/scripts/sync_plan_versions.py)
 
 ---
 
@@ -35,7 +34,7 @@ Every domain plan directory must contain exactly four standardized, synchronized
 
 | File | Primary Consumer | Target Line Count | Invariant Rules & Responsibilities |
 | :--- | :--- | :---: | :--- |
-| **`MANIFEST.yaml`** | Plan Gatekeeper & CI/CD | 75–120 lines | Strictly adheres to [`MANIFEST_SCHEMA.json`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/MANIFEST_SCHEMA.json). Contains `maturity`, `semantic_parity` (6 vectors), acyclic `dependencies`, `autonomous_execution`, `lifecycle_hooks`, and SHA-256 content hashes. |
+| **`MANIFEST.yaml`** | Plan Gatekeeper & CI/CD | 75–120 lines | Strictly adheres to [`MANIFEST_SCHEMA.json`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/MANIFEST_SCHEMA.json). Contains `maturity`, `semantic_parity` (6 vectors), acyclic `dependencies`, `autonomous_execution`, `lifecycle_hooks`, and SHA-256 content hashes. |
 | **`README.md`** | Human Engineers & Audits | 150–250 lines | High-level architectural overview, capability bullet points, hook lifecycle documentation, handover protocols, and execution prerequisites. |
 | **`concise.md`** | Agent Prompt Context | 140–190 lines | Compact domain specification saving 60–80% tokens: YAML frontmatter, executive grounding, Mermaid pipeline DAG, quad-space layout, dynamic tier matrix, lifecycle hooks, and CLI commands. |
 | **`detailed.md`** | Deep Planning & Verification | 500–650 lines | Complete implementation guide: Full wire contract schemas, visual pipeline DAG & stage contract inspection drawer specs, specialist subagents, cryptographic handovers, security mesh, and 100% test harness. |
@@ -172,10 +171,10 @@ This computes and records exact SHA-256 hashes and line counts into `MANIFEST.ya
 bash .nb/plan/scripts/validate.sh
 ```
 This validates:
-- Schema v3.0 compliance via [`MANIFEST_SCHEMA.json`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/MANIFEST_SCHEMA.json).
+- Schema v3.0 compliance via [`MANIFEST_SCHEMA.json`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/MANIFEST_SCHEMA.json).
 - Dependency DAG cycle freedom and topological ordering.
 - 100% cryptographic SHA-256 hash matching.
-- Automatic regeneration of [`CAPABILITY_MATRIX.md`](file:///Users/lakhwinder/PycharmProjects/nb_fairyfly/.nb/plan/CAPABILITY_MATRIX.md).
+- Automatic regeneration of [`CAPABILITY_MATRIX.md`](file:///Users/lakhwinder/RustroverProjects/nb_antwalk/.nb/plan/CAPABILITY_MATRIX.md).
 
 ### Step 6: Verify Regression Test Suite
 ```bash

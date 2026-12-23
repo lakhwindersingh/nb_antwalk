@@ -41,7 +41,6 @@ Welcome to the **Percipience Plan Space** (`.nb/plan/`). This directory houses t
 │   └── custom_domain_layer_template.md # Layerable domain engineering template
 ├── COMPLETE_SUMMARY.md          # Complete documentation summary & logical Mermaid diagrams
 ├── INTERACTION_POINTS.md        # Master interaction mechanisms & loose ends analysis
-├── NATIVE_SIRI_SUMMARY.md       # Summary of Native Apple Siri integration
 └── USE_CASES_AND_MARKET_VALUE.md # Commercial use cases, ROI models & market valuation
 ```
 

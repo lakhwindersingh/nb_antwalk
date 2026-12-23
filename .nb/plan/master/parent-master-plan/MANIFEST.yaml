@@ -85,7 +85,7 @@ file_versions:
     path: detailed.md
     version: 7.5.0
     last_modified: '2026-12-23'
-    content_hash: 5116eec27bc6cd4bb681ff561281299b21e4de52e94c5eae03756fd6a601aa59
+    content_hash: e0563878e9f786ac9c9f302a11e448e53fe644d5d2360df7973372bcebe62774
     line_count: 1736
     primary_purpose: Extended implementation guide with complete capability breakdowns
   readme:

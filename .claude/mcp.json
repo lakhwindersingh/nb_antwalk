@@ -25,10 +25,8 @@
       "description": "Personal OS HTTP MCP Server consuming http://127.0.0.1:8080/tools and http://127.0.0.1:8080/mcp"
     },
     "percipience": {
-      "command": "python3",
-      "args": [
-        ".nb/bin/percipience"
-      ],
+      "command": ".nb/bin/percipience",
+      "args": [],
       "env": {
         "PYTHONPATH": ".:.nb:.nb/core:workplace:workplace/core",
         "PERCIPIENCE_TERMINAL_MODE": "1",
@@ -37,9 +35,8 @@
       "description": "Percipience Context Engineering CLI for running multi-agent workflows, managing worktrees, and auditing Merkle ledger."
     },
     "ast_optimizer": {
-      "command": "python3",
+      "command": ".nb/bin/percipience",
       "args": [
-        ".nb/bin/percipience",
         "optimize"
       ],
       "env": {
@@ -48,9 +45,8 @@
       "description": "Polyglot Tree-Sitter 6D AST skeletonization and token pruning engine (cuts prompt overhead by 60-85%)."
     },
     "gatekeeper": {
-      "command": "python3",
+      "command": ".nb/bin/percipience",
       "args": [
-        ".nb/bin/percipience",
         "gate"
       ],
       "env": {
@@ -59,9 +55,8 @@
       "description": "Automated 7-stage CI/CD gatekeeper validating wire contracts, security invariants, and test regressions."
     },
     "merkle_auditor": {
-      "command": "python3",
+      "command": ".nb/bin/percipience",
       "args": [
-        ".nb/bin/percipience",
         "audit"
       ],
       "env": {
@@ -70,9 +65,8 @@
       "description": "Cryptographic SHA-256 Merkle DAG state auditor, recovery point validator, and maturity scorecard evaluator."
     },
     "worktree_manager": {
-      "command": "python3",
+      "command": ".nb/bin/percipience",
       "args": [
-        ".nb/bin/percipience",
         "worktree"
       ],
       "env": {
@@ -81,9 +75,8 @@
       "description": "Ephemeral Git worktree allocator and concurrency isolator preventing workspace clobbering."
     },
     "living_doc_engine": {
-      "command": "python3",
+      "command": ".nb/bin/percipience",
       "args": [
-        ".nb/bin/percipience",
         "doc"
       ],
       "env": {
